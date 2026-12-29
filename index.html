@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GBK OFFICE work shop</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      background-color: #ffffff;
+      color: #222222;
+      line-height: 1.5;
+    }
+
+    /* 상단 주황색(테라코타) 배너 - height 170px 고정 */
+    .hero-banner {
+      background-color: #D35432;
+      width: 100%;
+      height: 170px;
+      padding: 28px 24px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 0;
+    }
+
+    .hero-title {
+      color: #FFFA99;
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    /* 우측 하단 네비게이션 메뉴 */
+    .nav-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 28px;
+      padding-right: 12px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-btn:hover {
+      color: #FFFA99;
+      border-bottom-color: #FFFA99;
+    }
+
+    /* 메인 콘텐츠 레이아웃 */
+    .main-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+    }
+
+    /* 왼쪽 겹치는 사진 카드 영역 */
+    .left-gallery {
+      width: 340px;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* 첫 번째 카드: 170px 배너 하단 빈 공간에만 살짝 겹치도록 설정 */
+    .card-furka {
+      background-color: #ffffff;
+      border: 1px solid #eeeeee;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 12px 12px 20px 12px;
+      margin-top: -36px;
+      z-index: 10;
+    }
+
+    .card-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      color: #111111;
+    }
+
+    .card-furka img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 두 번째 카드: 첫 번째 카드 하단에 살짝 겹치도록 설정 */
+    .card-calocus {
+      background-color: #ffffff;
+      border: 1px solid #eeeeee;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+      padding: 10px;
+      margin-top: -24px;
+      width: 92%;
+      z-index: 20;
+    }
+
+    .card-calocus-header {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .card-calocus-brand {
+      background-color: #888888;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 6px;
+    }
+
+    .card-calocus-meta {
+      font-size: 0.7rem;
+      color: #777777;
+    }
+
+    .card-calocus img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 오른쪽 여백 공간 */
+    .right-space {
+      flex: 1;
+      min-width: 260px;
+      padding-top: 40px;
+    }
+
+    /* 모달 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      padding: 28px;
+      border-top: 6px solid #D35432;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #D35432;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #555555;
+    }
+
+    .modal-body {
+      font-size: 0.95rem;
+      color: #333333;
+      line-height: 1.6;
+    }
+
+    /* 반응형 조정 */
+    @media (max-width: 768px) {
+      .hero-banner {
+        height: 170px;
+        padding: 24px 16px 14px 16px;
+      }
+
+      .nav-row {
+        justify-content: center;
+        padding-right: 0;
+        gap: 18px;
+      }
+
+      .left-gallery {
+        margin: 0 auto;
+      }
+
+      .card-furka {
+        margin-top: -28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 주황색 배너 -->
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <h1 class="hero-title">GBK OFFICE work shop</h1>
+      <nav class="nav-row">
+        <button class="nav-btn" onclick="openModal('blog')">블로그</button>
+        <button class="nav-btn" onclick="openModal('insta')">인스타</button>
+        <button class="nav-btn" onclick="openModal('virtual')">가상시공</button>
+        <button class="nav-btn" onclick="openModal('contact')">문의</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 본문 영역 -->
+  <main class="main-container">
+    <!-- 왼쪽 사진 카드 스택 -->
+    <div class="left-gallery">
+      <div class="card-furka">
+        <div class="card-label">FURKA BLICK</div>
+        <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80" alt="FURKA BLICK" />
+      </div>
+
+      <div class="card-calocus">
+        <div class="card-calocus-header">
+          <span class="card-calocus-brand">calocus</span>
+          <span class="card-calocus-meta">by Lang / 25 days ago</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Interior Design" />
+      </div>
+    </div>
+
+    <!-- 오른쪽 빈 여백 (추후 내용 추가 공간) -->
+    <div class="right-space"></div>
+  </main>
+
+  <!-- 모달 창 -->
+  <div id="infoModal" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const modalData = {
+      blog: {
+        title: '블로그',
+        body: 'GBK OFFICE work shop의 시공 사례와 작업 과정을 기록하는 공간입니다.'
+      },
+      insta: {
+        title: '인스타',
+        body: '최신 현장 사진과 인테리어 포트폴리오를 인스타그램에서 확인하실 수 있습니다.'
+      },
+      virtual: {
+        title: '가상시공',
+        body: '실제 시공 전 공간의 분위기와 배치를 미리 확인해볼 수 있는 가상시공 안내입니다.'
+      },
+      contact: {
+        title: '문의',
+        body: '프로젝트 상담 및 견적 문의는 이메일 또는 전화로 편하게 남겨주세요.'
+      }
+    };
+
+    function openModal(key) {
+      const data = modalData[key];
+      if (!data) return;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalBody').textContent = data.body;
+      document.getElementById('infoModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').classList.remove('active');
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'infoModal') {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
