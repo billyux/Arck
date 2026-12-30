@@ -4,13 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>GBK OFFICE | Space Design Studio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
   --orange: #DE5E3B;
   --yellow: #FFFA99;
@@ -33,6 +36,7 @@ body {
   font-family: 'Noto Sans KR', sans-serif;
   color: var(--black);
   background: #fff;
+  overflow-x: hidden;
 }
 
 a {
@@ -45,7 +49,9 @@ button {
   cursor: pointer;
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 
 header {
   height: 85px;
@@ -61,6 +67,7 @@ header {
   font-size: 23px;
   font-weight: 900;
   letter-spacing: -1px;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -76,6 +83,7 @@ header {
 .nav a {
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
   transition: .2s;
 }
 
@@ -90,9 +98,12 @@ header {
   border-radius: 30px;
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
-/* HERO */
+/* =========================
+   HERO
+========================= */
 
 .hero {
   margin: 0 3%;
@@ -100,10 +111,15 @@ header {
   border-radius: 14px;
   position: relative;
   overflow: hidden;
+
   background:
-    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.4)),
+    linear-gradient(
+      rgba(0,0,0,.25),
+      rgba(0,0,0,.4)
+    ),
     url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=90')
     center/cover;
+
   color: white;
 }
 
@@ -147,27 +163,27 @@ header {
   bottom: 35px;
   left: 5%;
   right: 5%;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.hero-tag {
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
+.hero-tag,
 .scroll-text {
   font-size: 11px;
   letter-spacing: 2px;
 }
 
-/* INTRO */
+/* =========================
+   INTRO
+========================= */
 
 .intro {
   max-width: 1250px;
   margin: auto;
   padding: 115px 6% 90px;
+
   display: grid;
   grid-template-columns: 1fr 1.3fr;
   gap: 80px;
@@ -211,7 +227,9 @@ header {
   font-weight: 700;
 }
 
-/* PORTFOLIO */
+/* =========================
+   PORTFOLIO
+========================= */
 
 .portfolio {
   padding: 65px 6% 100px;
@@ -290,7 +308,9 @@ header {
   font-weight: 700;
 }
 
-/* SERVICE */
+/* =========================
+   SERVICE
+========================= */
 
 .service {
   max-width: 1250px;
@@ -340,7 +360,9 @@ header {
   margin-bottom: 25px;
 }
 
-/* DARK SECTION */
+/* =========================
+   DARK SECTION
+========================= */
 
 .dark-section {
   background: var(--black);
@@ -351,6 +373,7 @@ header {
 .dark-inner {
   max-width: 1250px;
   margin: auto;
+
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: 65px;
@@ -404,7 +427,9 @@ header {
   color: white;
 }
 
-/* CONTACT */
+/* =========================
+   CONTACT
+========================= */
 
 .contact {
   padding: 90px 6%;
@@ -440,15 +465,19 @@ header {
   font-weight: 700;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 footer {
   padding: 30px 6%;
   background: #191919;
   color: #aaa;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   font-size: 10px;
 }
 
@@ -459,61 +488,123 @@ footer {
   font-size: 17px;
 }
 
-/* RESPONSIVE */
+/* =========================
+   MOBILE RESPONSIVE
+   PC 디자인의 구조와 스타일 유지
+========================= */
 
 @media (max-width: 768px) {
 
+  /* HEADER */
+
   header {
-    height: 70px;
-    padding: 0 5%;
+    height: 75px;
+    padding: 0 18px;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
   }
 
   .logo {
-    font-size: 19px;
+    font-size: 16px;
+    flex-shrink: 0;
   }
 
   .nav {
-    gap: 13px;
+    display: flex;
+    flex-direction: row;
+    order: initial;
+    width: auto;
+    justify-content: flex-end;
+    gap: clamp(8px, 2.5vw, 16px);
   }
 
   .nav a {
-    font-size: 10px;
+    font-size: clamp(9px, 2.5vw, 11px);
   }
 
   .header-contact {
     display: none;
   }
 
+  /* HERO */
+
   .hero {
-    height: 480px;
+    height: 520px;
+    min-height: 0;
     margin: 0 12px;
+    border-radius: 12px;
+    background-position: center;
+  }
+
+  .hero-content {
+    left: 5%;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .hero-small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+    margin-bottom: 24px;
   }
 
   .hero h1 {
-    font-size: clamp(43px, 10vw, 75px);
+    font-size: clamp(52px, 12vw, 76px);
+    line-height: 1.02;
     letter-spacing: -3px;
   }
 
   .hero-description {
     font-size: 12px;
+    line-height: 1.8;
+    margin-top: 24px;
   }
 
+  .hero-bottom {
+    left: 5%;
+    right: 5%;
+    bottom: 25px;
+    gap: 8px;
+  }
+
+  .hero-tag,
+  .scroll-text {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* INTRO */
+
   .intro {
-    padding: 75px 7%;
+    padding: 80px 7%;
     grid-template-columns: 1fr;
     gap: 25px;
   }
 
   .intro-left h2 {
-    font-size: 26px;
+    font-size: 27px;
   }
 
   .intro-right p {
     font-size: 14px;
   }
 
+  /* PORTFOLIO */
+
   .portfolio {
-    padding: 65px 5%;
+    padding: 65px 6%;
+  }
+
+  .portfolio-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .portfolio-heading h2 {
@@ -522,24 +613,28 @@ footer {
 
   .project-grid {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 30px;
   }
 
   .project-image {
-    height: 270px;
+    height: 260px;
   }
+
+  /* SERVICE */
 
   .service {
     padding: 70px 7%;
+  }
+
+  .service-title h2 {
+    font-size: 29px;
   }
 
   .service-grid {
     grid-template-columns: 1fr;
   }
 
-  .service-title h2 {
-    font-size: 29px;
-  }
+  /* DARK SECTION */
 
   .dark-section {
     padding: 70px 7%;
@@ -547,33 +642,78 @@ footer {
 
   .dark-inner {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 30px;
   }
 
   .dark-image {
     height: 270px;
   }
 
+  /* CONTACT */
+
+  .contact {
+    padding: 75px 6%;
+  }
+
+  /* FOOTER */
+
   footer {
-    gap: 15px;
     flex-direction: column;
+    gap: 15px;
     text-align: center;
   }
 }
 
+/* =========================
+   SMALL MOBILE
+========================= */
+
 @media (max-width: 380px) {
+
+  header {
+    padding: 0 12px;
+    gap: 6px;
+  }
+
+  .logo {
+    font-size: 14px;
+  }
+
   .nav {
-    gap: 9px;
+    gap: 7px;
   }
 
   .nav a {
     font-size: 9px;
   }
 
+  .hero {
+    height: 480px;
+  }
+
   .hero h1 {
-    font-size: 39px;
+    font-size: 48px;
+  }
+
+  .hero-small {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero-tag,
+  .scroll-text {
+    font-size: 7px;
+  }
+
+  .intro-left h2 {
+    font-size: 25px;
+  }
+
+  .project-image {
+    height: 230px;
   }
 }
+
 </style>
 </head>
 
@@ -582,6 +722,7 @@ footer {
 <!-- HEADER -->
 
 <header>
+
   <a href="#home" class="logo">
     GBK<span>.</span> OFFICE
   </a>
@@ -596,13 +737,16 @@ footer {
   <a href="#contact" class="header-contact">
     PROJECT INQUIRY ↗
   </a>
+
 </header>
+
 
 <!-- HERO -->
 
 <section class="hero" id="home">
 
   <div class="hero-content">
+
     <div class="hero-small">
       SPACE DESIGN · INTERIOR · VIRTUAL
     </div>
@@ -616,9 +760,11 @@ footer {
       공간에 새로운 가치를 더하다.<br>
       We create spaces beyond imagination.
     </p>
+
   </div>
 
   <div class="hero-bottom">
+
     <div class="hero-tag">
       SPACE DESIGN STUDIO
     </div>
@@ -626,24 +772,31 @@ footer {
     <div class="scroll-text">
       SCROLL TO EXPLORE ↓
     </div>
+
   </div>
 
 </section>
+
 
 <!-- ABOUT -->
 
 <section class="intro" id="about">
 
   <div class="intro-left">
-    <div class="section-label">ABOUT GBK OFFICE</div>
+
+    <div class="section-label">
+      ABOUT GBK OFFICE
+    </div>
 
     <h2>
       공간을 이해하고,<br>
       가치를 디자인합니다.
     </h2>
+
   </div>
 
   <div class="intro-right">
+
     <p>
       GBK OFFICE는 공간의 가능성을 발견하고
       새로운 분위기와 경험을 제안하는
@@ -655,9 +808,11 @@ footer {
     <a href="#portfolio" class="text-link">
       EXPLORE OUR WORK ↗
     </a>
+
   </div>
 
 </section>
+
 
 <!-- PORTFOLIO -->
 
@@ -666,41 +821,79 @@ footer {
   <div class="portfolio-inner">
 
     <div class="portfolio-heading">
+
       <div>
-        <div class="section-label">SELECTED PROJECTS</div>
+
+        <div class="section-label">
+          SELECTED PROJECTS
+        </div>
+
         <h2>Our Portfolio.</h2>
+
       </div>
 
-      <p>공간에 담긴 다양한 이야기</p>
+      <p>
+        공간에 담긴 다양한 이야기
+      </p>
+
     </div>
 
     <div class="project-grid">
 
       <article class="project">
+
         <div class="project-image">
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="모던 거실 인테리어">
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+            alt="모던 거실 인테리어">
         </div>
-        <div class="project-number">PROJECT 01</div>
+
+        <div class="project-number">
+          PROJECT 01
+        </div>
+
         <h3>Modern Living</h3>
+
         <p>Residential · Interior Design</p>
+
       </article>
 
+
       <article class="project">
+
         <div class="project-image">
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="모던 공간 디자인">
+          <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
+            alt="모던 공간 디자인">
         </div>
-        <div class="project-number">PROJECT 02</div>
+
+        <div class="project-number">
+          PROJECT 02
+        </div>
+
         <h3>Natural Space</h3>
+
         <p>Space Planning · Interior</p>
+
       </article>
 
+
       <article class="project">
+
         <div class="project-image">
-          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="실내 공간 디자인">
+          <img
+            src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85"
+            alt="실내 공간 디자인">
         </div>
-        <div class="project-number">PROJECT 03</div>
+
+        <div class="project-number">
+          PROJECT 03
+        </div>
+
         <h3>Contemporary House</h3>
+
         <p>Residential · Space Design</p>
+
       </article>
 
     </div>
@@ -709,47 +902,68 @@ footer {
 
 </section>
 
-<!-- SERVICES -->
+
+<!-- SERVICE -->
 
 <section class="service" id="service">
 
   <div class="service-title">
-    <div class="section-label">WHAT WE DO</div>
+
+    <div class="section-label">
+      WHAT WE DO
+    </div>
+
     <h2>Design Your Space.</h2>
+
   </div>
 
   <div class="service-grid">
 
     <div class="service-item">
+
       <div class="number">01 / DESIGN</div>
+
       <h3>Interior Design</h3>
+
       <p>
         공간의 목적과 분위기를 고려한
         인테리어 디자인 및 공간 구성
       </p>
+
     </div>
 
+
     <div class="service-item">
+
       <div class="number">02 / VIRTUAL</div>
+
       <h3>Virtual Construction</h3>
+
       <p>
         실제 시공 전 3D 모델링과
         가상 공간을 통한 디자인 제안
       </p>
+
     </div>
 
+
     <div class="service-item">
+
       <div class="number">03 / PROJECT</div>
+
       <h3>Space Planning</h3>
+
       <p>
         공간 활용도와 동선을 고려한
         효율적인 공간 기획
       </p>
+
     </div>
 
   </div>
 
 </section>
+
 
 <!-- DARK SECTION -->
 
@@ -784,18 +998,25 @@ footer {
     </div>
 
     <div class="dark-image">
-      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85" alt="인테리어 디자인 공간">
+
+      <img
+        src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85"
+        alt="인테리어 디자인 공간">
+
     </div>
 
   </div>
 
 </section>
 
+
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
 
-  <div class="section-label">LET'S WORK TOGETHER</div>
+  <div class="section-label">
+    LET'S WORK TOGETHER
+  </div>
 
   <h2>
     Have a <span>Project?</span>
@@ -806,12 +1027,12 @@ footer {
     GBK OFFICE와 함께 공간의 가능성을 만들어보세요.
   </p>
 
-  <a href="javascript:void(0)" class="contact-button"
-     onclick="alert('문의 연락처를 연결해주세요.')">
+  <a href="mailto:contact@example.com" class="contact-button">
     CONTACT GBK OFFICE ↗
   </a>
 
 </section>
+
 
 <!-- FOOTER -->
 
