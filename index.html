@@ -76,7 +76,7 @@ header {
 
 .nav {
   display: flex;
-  gap: 38px;
+  gap: 30px;
   align-items: center;
 }
 
@@ -103,7 +103,6 @@ header {
 
 /* =========================
    HERO
-   BACKGROUND IMAGE MOTION
 ========================= */
 
 .hero {
@@ -116,8 +115,6 @@ header {
   isolation: isolate;
   color: white;
 }
-
-/* 배경 이미지 */
 
 .hero::before {
   content: "";
@@ -139,8 +136,6 @@ header {
   transform: scale(1.08);
   animation: heroMotion 22s ease-in-out infinite alternate;
 }
-
-/* 배경 사진 움직임 */
 
 @keyframes heroMotion {
   0% {
@@ -172,8 +167,6 @@ header {
   }
 }
 
-/* 텍스트 영역 */
-
 .hero-content {
   position: absolute;
   z-index: 1;
@@ -182,8 +175,6 @@ header {
   top: 50%;
   transform: translateY(-50%);
 }
-
-/* 상단 문구 */
 
 .hero-small {
   font-family: 'Montserrat', sans-serif;
@@ -196,8 +187,6 @@ header {
   animation: textReveal 1s ease forwards;
   animation-delay: 3s;
 }
-
-/* 메인 타이틀 */
 
 .hero h1 {
   font-family: 'Montserrat', sans-serif;
@@ -215,8 +204,6 @@ header {
   color: var(--yellow);
 }
 
-/* 설명 문구 */
-
 .hero-description {
   margin-top: 28px;
   font-size: 15px;
@@ -227,8 +214,6 @@ header {
   animation: textReveal 1s ease forwards;
   animation-delay: 3.9s;
 }
-
-/* 하단 문구 */
 
 .hero-bottom {
   position: absolute;
@@ -394,55 +379,100 @@ header {
 }
 
 /* =========================
-   SERVICE
+   INSTAGRAM & BLOG
 ========================= */
 
-.service {
+.instagram-section {
   max-width: 1250px;
   margin: auto;
   padding: 100px 6%;
 }
 
-.service-title {
-  margin-bottom: 45px;
+.instagram-heading {
+  margin-bottom: 35px;
 }
 
-.service-title h2 {
-  font-size: 35px;
-  font-weight: 900;
-  margin-top: 12px;
-}
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid #ddd;
-}
-
-.service-item {
-  padding: 35px 25px 35px 0;
-  border-bottom: 1px solid #ddd;
-}
-
-.service-item h3 {
+.instagram-heading h2 {
   font-family: 'Montserrat', sans-serif;
-  font-size: 20px;
-  font-weight: 800;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin-top: 15px;
 }
 
-.service-item p {
-  margin-top: 12px;
+.instagram-heading p {
   color: #777;
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.instagram-banner {
+  background: var(--light);
+  padding: 55px 45px;
+  border-radius: 10px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.instagram-info h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(23px, 4vw, 35px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.instagram-info p {
+  color: #777;
+  font-size: 13px;
+  margin-top: 12px;
   line-height: 1.8;
 }
 
-.service-item .number {
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.instagram-link,
+.blog-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  padding: 17px 27px;
+  border-radius: 40px;
+
   font-family: 'Montserrat', sans-serif;
-  color: var(--orange);
   font-size: 12px;
   font-weight: 700;
-  margin-bottom: 25px;
+  white-space: nowrap;
+
+  transition: .3s;
+}
+
+.instagram-link {
+  background: var(--black);
+}
+
+.blog-link {
+  background: var(--orange);
+}
+
+.instagram-link:hover {
+  background: var(--orange);
+  transform: translateY(-3px);
+}
+
+.blog-link:hover {
+  background: var(--black);
+  transform: translateY(-3px);
 }
 
 /* =========================
@@ -573,6 +603,23 @@ footer {
   font-size: 17px;
 }
 
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-social a {
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.footer-social a:hover {
+  color: var(--orange);
+}
+
 /* =========================
    MOBILE RESPONSIVE
 ========================= */
@@ -601,18 +648,18 @@ footer {
     order: initial;
     width: auto;
     justify-content: flex-end;
-    gap: clamp(8px, 2.5vw, 16px);
+    gap: clamp(7px, 2vw, 13px);
   }
 
   .nav a {
-    font-size: clamp(9px, 2.5vw, 11px);
+    font-size: clamp(8px, 2.2vw, 11px);
   }
 
   .header-contact {
     display: none;
   }
 
-  /* HERO MOBILE */
+  /* HERO */
 
   .hero {
     width: 100%;
@@ -707,18 +754,27 @@ footer {
     height: 260px;
   }
 
-  /* SERVICE */
+  /* INSTAGRAM & BLOG */
 
-  .service {
-    padding: 70px 7%;
+  .instagram-section {
+    padding: 75px 7%;
   }
 
-  .service-title h2 {
-    font-size: 29px;
+  .instagram-banner {
+    padding: 35px 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
   }
 
-  .service-grid {
-    grid-template-columns: 1fr;
+  .social-links {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .social-links a {
+    padding: 15px 19px;
+    font-size: 10px;
   }
 
   /* DARK SECTION */
@@ -749,6 +805,10 @@ footer {
     gap: 15px;
     text-align: center;
   }
+
+  .footer-social {
+    justify-content: center;
+  }
 }
 
 /* =========================
@@ -767,11 +827,11 @@ footer {
   }
 
   .nav {
-    gap: 7px;
+    gap: 6px;
   }
 
   .nav a {
-    font-size: 9px;
+    font-size: 8px;
   }
 
   .hero {
@@ -801,6 +861,19 @@ footer {
 
   .project-image {
     height: 230px;
+  }
+
+  .instagram-banner {
+    padding: 30px 20px;
+  }
+
+  .social-links {
+    gap: 8px;
+  }
+
+  .social-links a {
+    padding: 13px 15px;
+    font-size: 9px;
   }
 }
 
@@ -844,10 +917,25 @@ footer {
   </a>
 
   <nav class="nav">
+
     <a href="#about">소개</a>
+
     <a href="#portfolio">포트폴리오</a>
-    <a href="#service">서비스</a>
+
+    <a href="https://www.instagram.com/k.b.h_office/"
+       target="_blank"
+       rel="noopener noreferrer">
+       Instagram ↗
+    </a>
+
+    <a href="https://blog.naver.com/kbh_office"
+       target="_blank"
+       rel="noopener noreferrer">
+       Blog ↗
+    </a>
+
     <a href="#contact">문의</a>
+
   </nav>
 
   <a href="#contact" class="header-contact">
@@ -1013,58 +1101,57 @@ footer {
 
 </section>
 
-<!-- SERVICE -->
+<!-- INSTAGRAM & BLOG -->
 
-<section class="service" id="service">
+<section class="instagram-section" id="instagram">
 
-  <div class="service-title">
+  <div class="instagram-heading">
 
     <div class="section-label">
-      WHAT WE DO
+      FOLLOW OUR JOURNEY
     </div>
 
-    <h2>Design Your Space.</h2>
+    <h2>Connect With Us.</h2>
+
+    <p>
+      GBK OFFICE의 다양한 공간 디자인과 프로젝트를 만나보세요.
+      <br>
+      우리의 작업과 새로운 이야기를 SNS에서 확인하실 수 있습니다.
+    </p>
 
   </div>
 
-  <div class="service-grid">
+  <div class="instagram-banner">
 
-    <div class="service-item">
+    <div class="instagram-info">
 
-      <div class="number">01 / DESIGN</div>
-
-      <h3>Interior Design</h3>
+      <h3>GBK OFFICE.</h3>
 
       <p>
-        공간의 목적과 분위기를 고려한
-        인테리어 디자인 및 공간 구성
+        SPACE DESIGN · INTERIOR · CREATIVE
+        <br>
+        공간에 새로운 가치를 더하는 GBK OFFICE
       </p>
 
     </div>
 
-    <div class="service-item">
+    <div class="social-links">
 
-      <div class="number">02 / VIRTUAL</div>
+      <a
+        href="https://www.instagram.com/k.b.h_office/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="instagram-link">
+        INSTAGRAM ↗
+      </a>
 
-      <h3>Virtual Construction</h3>
-
-      <p>
-        실제 시공 전 3D 모델링과
-        가상 공간을 통한 디자인 제안
-      </p>
-
-    </div>
-
-    <div class="service-item">
-
-      <div class="number">03 / PROJECT</div>
-
-      <h3>Space Planning</h3>
-
-      <p>
-        공간 활용도와 동선을 고려한
-        효율적인 공간 기획
-      </p>
+      <a
+        href="https://blog.naver.com/kbh_office"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="blog-link">
+        NAVER BLOG ↗
+      </a>
 
     </div>
 
@@ -1149,6 +1236,24 @@ footer {
 
   <div>
     SPACE DESIGN STUDIO
+  </div>
+
+  <div class="footer-social">
+
+    <a
+      href="https://www.instagram.com/k.b.h_office/"
+      target="_blank"
+      rel="noopener noreferrer">
+      INSTAGRAM ↗
+    </a>
+
+    <a
+      href="https://blog.naver.com/kbh_office"
+      target="_blank"
+      rel="noopener noreferrer">
+      NAVER BLOG ↗
+    </a>
+
   </div>
 
   <div>
