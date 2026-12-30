@@ -1,331 +1,835 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GBK OFFICE work shop</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBK OFFICE | Space Design Studio</title>
 
-    body {
-      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-      background-color: #ffffff;
-      color: #222222;
-      line-height: 1.5;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    /* 상단 주황색(테라코타) 배너 - height 170px 고정 */
-    .hero-banner {
-      background-color: #DE5E3B;
-      width: 100%;
-      height: 270px;
-      padding: 28px 24px 16px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-    }
+<style>
+:root {
+  --orange: #DE5E3B;
+  --yellow: #FFFA99;
+  --black: #242424;
+  --gray: #777;
+  --light: #f5f5f3;
+}
 
-    .hero-inner {
-      width: 100%;
-      max-width: 1100px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
-      gap: 0;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .hero-title {
-      color: #FFFA99;
-      font-size: clamp(2.8rem, 6.5vw, 5.2rem);
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 0.03em;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    /* 우측 하단 네비게이션 메뉴 */
-    .nav-row {
-      display: flex;
-      justify-content: flex-end;
-      gap: 28px;
-      padding-right: 12px;
-    }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  color: var(--black);
+  background: #fff;
+}
 
-    .nav-btn {
-      background: none;
-      border: none;
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 2px;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
-    }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    .nav-btn:hover {
-      color: #FFFA99;
-      border-bottom-color: #FFFA99;
-    }
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
 
-    /* 메인 콘텐츠 레이아웃 */
-    .main-container {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px 80px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 48px;
-    }
+/* HEADER */
 
-    /* 왼쪽 겹치는 사진 카드 영역 */
-    .left-gallery {
-      width: 340px;
-      max-width: 100%;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
+header {
+  height: 85px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+}
 
-    /* 첫 번째 카드: 170px 배너 하단 빈 공간에만 살짝 겹치도록 설정 */
-    .card-furka {
-      background-color: #ffffff;
-      border: 1px solid #eeeeee;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
-      padding: 12px 12px 20px 12px;
-      margin-top: -36px;
-      z-index: 10;
-    }
+.logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
 
-    .card-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
-      color: #111111;
-    }
+.logo span {
+  color: var(--orange);
+}
 
-    .card-furka img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      display: block;
-    }
+.nav {
+  display: flex;
+  gap: 38px;
+  align-items: center;
+}
 
-    /* 두 번째 카드: 첫 번째 카드 하단에 살짝 겹치도록 설정 */
-    .card-calocus {
-      background-color: #ffffff;
-      border: 1px solid #eeeeee;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
-      padding: 10px;
-      margin-top: -24px;
-      width: 92%;
-      z-index: 20;
-    }
+.nav a {
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
 
-    .card-calocus-header {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
+.nav a:hover {
+  color: var(--orange);
+}
 
-    .card-calocus-brand {
-      background-color: #888888;
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 2px 6px;
-    }
+.header-contact {
+  background: var(--black);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
 
-    .card-calocus-meta {
-      font-size: 0.7rem;
-      color: #777777;
-    }
+/* HERO */
 
-    .card-calocus img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      display: block;
-    }
+.hero {
+  margin: 0 3%;
+  height: 570px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.4)),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=90')
+    center/cover;
+  color: white;
+}
 
-    /* 오른쪽 여백 공간 */
-    .right-space {
-      flex: 1;
-      min-width: 260px;
-      padding-top: 40px;
-    }
+.hero-content {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+}
 
-    /* 모달 */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.5);
-      z-index: 100;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
+.hero-small {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
 
-    .modal-overlay.active {
-      display: flex;
-    }
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(48px, 8vw, 105px);
+  line-height: .98;
+  font-weight: 900;
+  letter-spacing: -5px;
+}
 
-    .modal-box {
-      background-color: #ffffff;
-      width: 100%;
-      max-width: 440px;
-      padding: 28px;
-      border-top: 6px solid #D35432;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-    }
+.hero h1 span {
+  color: var(--yellow);
+}
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
+.hero-description {
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 1.8;
+  font-weight: 500;
+}
 
-    .modal-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #D35432;
-    }
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: #555555;
-    }
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
 
-    .modal-body {
-      font-size: 0.95rem;
-      color: #333333;
-      line-height: 1.6;
-    }
+.scroll-text {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
 
-    /* 반응형 조정 */
-    @media (max-width: 768px) {
-      .hero-banner {
-        height: 170px;
-        padding: 24px 16px 14px 16px;
-      }
+/* INTRO */
 
-      .nav-row {
-        justify-content: center;
-        padding-right: 0;
-        gap: 18px;
-      }
+.intro {
+  max-width: 1250px;
+  margin: auto;
+  padding: 115px 6% 90px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+}
 
-      .left-gallery {
-        margin: 0 auto;
-      }
+.section-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--orange);
+}
 
-      .card-furka {
-        margin-top: -28px;
-      }
-    }
-  </style>
+.intro-left h2 {
+  font-size: 30px;
+  line-height: 1.4;
+  font-weight: 800;
+  margin-top: 18px;
+}
+
+.intro-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.intro-right p {
+  font-size: 17px;
+  line-height: 1.9;
+  font-weight: 500;
+  color: #555;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 25px;
+  width: fit-content;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--black);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+  padding: 65px 6% 100px;
+  background: var(--light);
+}
+
+.portfolio-inner {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.portfolio-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+}
+
+.portfolio-heading h2 {
+  font-size: 36px;
+  font-weight: 900;
+  margin-top: 12px;
+}
+
+.portfolio-heading p {
+  color: #777;
+  font-size: 12px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.project-image {
+  width: 100%;
+  height: 260px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #ddd;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.project:hover img {
+  transform: scale(1.05);
+}
+
+.project h3 {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.project p {
+  margin-top: 5px;
+  color: #777;
+  font-size: 11px;
+}
+
+.project-number {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+/* SERVICE */
+
+.service {
+  max-width: 1250px;
+  margin: auto;
+  padding: 100px 6%;
+}
+
+.service-title {
+  margin-bottom: 45px;
+}
+
+.service-title h2 {
+  font-size: 35px;
+  font-weight: 900;
+  margin-top: 12px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #ddd;
+}
+
+.service-item {
+  padding: 35px 25px 35px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.service-item h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.service-item p {
+  margin-top: 12px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.service-item .number {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* DARK SECTION */
+
+.dark-section {
+  background: var(--black);
+  color: white;
+  padding: 90px 6%;
+}
+
+.dark-inner {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.dark-text h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.3;
+  font-weight: 800;
+  margin: 25px 0;
+}
+
+.dark-text h2 span {
+  color: var(--yellow);
+}
+
+.dark-text p {
+  font-size: 13px;
+  line-height: 2;
+  color: #bbb;
+  max-width: 400px;
+}
+
+.dark-image {
+  height: 390px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.dark-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dark-button {
+  display: inline-block;
+  margin-top: 35px;
+  background: var(--yellow);
+  color: var(--black);
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.dark-button:hover {
+  background: var(--orange);
+  color: white;
+}
+
+/* CONTACT */
+
+.contact {
+  padding: 90px 6%;
+  text-align: center;
+}
+
+.contact h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(35px, 6vw, 65px);
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.contact h2 span {
+  color: var(--orange);
+}
+
+.contact p {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #777;
+  line-height: 1.8;
+}
+
+.contact-button {
+  display: inline-block;
+  margin-top: 28px;
+  background: var(--black);
+  color: white;
+  border-radius: 30px;
+  padding: 15px 35px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 6%;
+  background: #191919;
+  color: #aaa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+}
+
+.footer-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  color: white;
+  font-size: 17px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  header {
+    height: 70px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .nav {
+    gap: 13px;
+  }
+
+  .nav a {
+    font-size: 10px;
+  }
+
+  .header-contact {
+    display: none;
+  }
+
+  .hero {
+    height: 480px;
+    margin: 0 12px;
+  }
+
+  .hero h1 {
+    font-size: clamp(43px, 10vw, 75px);
+    letter-spacing: -3px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .intro {
+    padding: 75px 7%;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .intro-left h2 {
+    font-size: 26px;
+  }
+
+  .intro-right p {
+    font-size: 14px;
+  }
+
+  .portfolio {
+    padding: 65px 5%;
+  }
+
+  .portfolio-heading h2 {
+    font-size: 28px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .project-image {
+    height: 270px;
+  }
+
+  .service {
+    padding: 70px 7%;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-title h2 {
+    font-size: 29px;
+  }
+
+  .dark-section {
+    padding: 70px 7%;
+  }
+
+  .dark-inner {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .dark-image {
+    height: 270px;
+  }
+
+  footer {
+    gap: 15px;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav {
+    gap: 9px;
+  }
+
+  .nav a {
+    font-size: 9px;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <!-- 상단 주황색 배너 -->
-  <header class="hero-banner">
-    <div class="hero-inner">
-      <h1 class="hero-title">GBK OFFICE work shop</h1>
-      <nav class="nav-row">
-        <button class="nav-btn" onclick="openModal('blog')">블로그</button>
-        <button class="nav-btn" onclick="openModal('insta')">인스타</button>
-        <button class="nav-btn" onclick="openModal('virtual')">가상시공</button>
-        <button class="nav-btn" onclick="openModal('contact')">문의</button>
-      </nav>
-    </div>
-  </header>
+<!-- HEADER -->
 
-  <!-- 본문 영역 -->
-  <main class="main-container">
-    <!-- 왼쪽 사진 카드 스택 -->
-    <div class="left-gallery">
-      <div class="card-furka">
-        <div class="card-label">FURKA BLICK</div>
-        <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80" alt="FURKA BLICK" />
-      </div>
+<header>
+  <a href="#home" class="logo">
+    GBK<span>.</span> OFFICE
+  </a>
 
-      <div class="card-calocus">
-        <div class="card-calocus-header">
-          <span class="card-calocus-brand">calocus</span>
-          <span class="card-calocus-meta">by Lang / 25 days ago</span>
-        </div>
-        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Interior Design" />
-      </div>
+  <nav class="nav">
+    <a href="#about">소개</a>
+    <a href="#portfolio">포트폴리오</a>
+    <a href="#service">서비스</a>
+    <a href="#contact">문의</a>
+  </nav>
+
+  <a href="#contact" class="header-contact">
+    PROJECT INQUIRY ↗
+  </a>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <div class="hero-small">
+      SPACE DESIGN · INTERIOR · VIRTUAL
     </div>
 
-    <!-- 오른쪽 빈 여백 (추후 내용 추가 공간) -->
-    <div class="right-space"></div>
-  </main>
+    <h1>
+      GBK<br>
+      <span>OFFICE.</span>
+    </h1>
 
-  <!-- 모달 창 -->
-  <div id="infoModal" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="modalTitle" class="modal-title"></h2>
-        <button class="modal-close" onclick="closeModal()">&times;</button>
-      </div>
-      <div id="modalBody" class="modal-body"></div>
+    <p class="hero-description">
+      공간에 새로운 가치를 더하다.<br>
+      We create spaces beyond imagination.
+    </p>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-tag">
+      SPACE DESIGN STUDIO
+    </div>
+
+    <div class="scroll-text">
+      SCROLL TO EXPLORE ↓
     </div>
   </div>
 
-  <script>
-    const modalData = {
-      blog: {
-        title: '블로그a',
-        body: 'GBK OFFICE work shop의 시공 사례와 작업 과정을 기록하는 공간입니다.'
-      },
-      insta: {
-        title: '인스타',
-        body: '최신 현장 사진과 인테리어 포트폴리오를 인스타그램에서 확인하실 수 있습니다.'
-      },
-      virtual: {
-        title: '가상시공',
-        body: '실제 시공 전 공간의 분위기와 배치를 미리 확인해볼 수 있는 가상시공 안내입니다.'
-      },
-      contact: {
-        title: '문의',
-        body: '프로젝트 상담 및 견적 문의는 이메일 또는 전화로 편하게 남겨주세요.'
-      }
-    };
+</section>
 
-    function openModal(key) {
-      const data = modalData[key];
-      if (!data) return;
-      document.getElementById('modalTitle').textContent = data.title;
-      document.getElementById('modalBody').textContent = data.body;
-      document.getElementById('infoModal').classList.add('active');
-    }
+<!-- ABOUT -->
 
-    function closeModal() {
-      document.getElementById('infoModal').classList.remove('active');
-    }
+<section class="intro" id="about">
 
-    function closeModalOnBackdrop(event) {
-      if (event.target.id === 'infoModal') {
-        closeModal();
-      }
-    }
-  </script>
+  <div class="intro-left">
+    <div class="section-label">ABOUT GBK OFFICE</div>
+
+    <h2>
+      공간을 이해하고,<br>
+      가치를 디자인합니다.
+    </h2>
+  </div>
+
+  <div class="intro-right">
+    <p>
+      GBK OFFICE는 공간의 가능성을 발견하고
+      새로운 분위기와 경험을 제안하는
+      인테리어 디자인 스튜디오입니다.
+      작은 디테일부터 전체적인 공간 구성까지
+      다양한 시각으로 공간을 바라봅니다.
+    </p>
+
+    <a href="#portfolio" class="text-link">
+      EXPLORE OUR WORK ↗
+    </a>
+  </div>
+
+</section>
+
+<!-- PORTFOLIO -->
+
+<section class="portfolio" id="portfolio">
+
+  <div class="portfolio-inner">
+
+    <div class="portfolio-heading">
+      <div>
+        <div class="section-label">SELECTED PROJECTS</div>
+        <h2>Our Portfolio.</h2>
+      </div>
+
+      <p>공간에 담긴 다양한 이야기</p>
+    </div>
+
+    <div class="project-grid">
+
+      <article class="project">
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="모던 거실 인테리어">
+        </div>
+        <div class="project-number">PROJECT 01</div>
+        <h3>Modern Living</h3>
+        <p>Residential · Interior Design</p>
+      </article>
+
+      <article class="project">
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="모던 공간 디자인">
+        </div>
+        <div class="project-number">PROJECT 02</div>
+        <h3>Natural Space</h3>
+        <p>Space Planning · Interior</p>
+      </article>
+
+      <article class="project">
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="실내 공간 디자인">
+        </div>
+        <div class="project-number">PROJECT 03</div>
+        <h3>Contemporary House</h3>
+        <p>Residential · Space Design</p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="service" id="service">
+
+  <div class="service-title">
+    <div class="section-label">WHAT WE DO</div>
+    <h2>Design Your Space.</h2>
+  </div>
+
+  <div class="service-grid">
+
+    <div class="service-item">
+      <div class="number">01 / DESIGN</div>
+      <h3>Interior Design</h3>
+      <p>
+        공간의 목적과 분위기를 고려한
+        인테리어 디자인 및 공간 구성
+      </p>
+    </div>
+
+    <div class="service-item">
+      <div class="number">02 / VIRTUAL</div>
+      <h3>Virtual Construction</h3>
+      <p>
+        실제 시공 전 3D 모델링과
+        가상 공간을 통한 디자인 제안
+      </p>
+    </div>
+
+    <div class="service-item">
+      <div class="number">03 / PROJECT</div>
+      <h3>Space Planning</h3>
+      <p>
+        공간 활용도와 동선을 고려한
+        효율적인 공간 기획
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DARK SECTION -->
+
+<section class="dark-section">
+
+  <div class="dark-inner">
+
+    <div class="dark-text">
+
+      <div class="section-label">
+        OUR PHILOSOPHY
+      </div>
+
+      <h2>
+        More than<br>
+        just a <span>space.</span>
+      </h2>
+
+      <p>
+        공간은 단순히 머무르는 장소가 아닙니다.
+        사람의 일상과 경험을 담아내는 하나의
+        이야기입니다.
+
+        GBK OFFICE는 공간마다 가진 가능성을
+        발견하고 그 가치를 디자인합니다.
+      </p>
+
+      <a href="#contact" class="dark-button">
+        WORK WITH US ↗
+      </a>
+
+    </div>
+
+    <div class="dark-image">
+      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85" alt="인테리어 디자인 공간">
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <div class="section-label">LET'S WORK TOGETHER</div>
+
+  <h2>
+    Have a <span>Project?</span>
+  </h2>
+
+  <p>
+    새로운 공간을 계획하고 계신가요?<br>
+    GBK OFFICE와 함께 공간의 가능성을 만들어보세요.
+  </p>
+
+  <a href="javascript:void(0)" class="contact-button"
+     onclick="alert('문의 연락처를 연결해주세요.')">
+    CONTACT GBK OFFICE ↗
+  </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-logo">
+    GBK OFFICE.
+  </div>
+
+  <div>
+    SPACE DESIGN STUDIO
+  </div>
+
+  <div>
+    © 2026 GBK OFFICE. ALL RIGHTS RESERVED.
+  </div>
+
+</footer>
+
 </body>
 </html>
